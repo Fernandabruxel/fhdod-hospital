@@ -13,15 +13,11 @@ export function LayoutAdm() {
     { path: '/configuracoes', label: 'Configurações', icon: <Settings size={20} /> },
   ];
 
-  const handleSair = () => {
-    navigate('/login');
-  };
-
   return (
     <div className="layout-container">
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <h1>FHDOD</h1>
+          <h1>FHOD</h1>
           <span className="badge-admin">Admin</span>
         </div>
 
@@ -33,13 +29,13 @@ export function LayoutAdm() {
               className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
             >
               {item.icon}
-              <span style={{ marginLeft: '0.5rem' }}>{item.label}</span>
+              <span>{item.label}</span>
             </Link>
           ))}
         </nav>
 
-        <button onClick={handleSair} className="nav-item logout-btn">
-          <LogOut size={20} /> <span style={{ marginLeft: '0.5rem' }}>Sair</span>
+        <button onClick={() => navigate('/login')} className="nav-item logout-btn">
+          <LogOut size={20} /> <span>Sair</span>
         </button>
       </aside>
 
