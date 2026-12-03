@@ -10,7 +10,7 @@ export class AvaliacaoController {
         nota_recepcao, nota_tempo_espera, nota_clareza_info, nota_enfermagem,
         nota_medico, nota_estrutura, nota_limpeza, nota_nps,
         ponto_positivo, ponto_melhorar, tipo_manifestacao,
-        nome_paciente, telefone_paciente // Adicionados aqui
+        nome_paciente, telefone_paciente
       } = req.body;
 
       const protocolo = `AV-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 99999)).padStart(5, '0')}`;
@@ -69,29 +69,12 @@ export class AvaliacaoController {
     try {
       const { protocolo } = req.params;
       const [avaliacao]: any = await pool.query('SELECT * FROM avaliacoes WHERE protocolo = ?', [protocolo]);
-      
       if (avaliacao.length === 0) {
         return res.status(404).json({ error: 'Avaliação não encontrada' });
       }
       return res.json(avaliacao[0]);
     } catch (error) {
       return res.status(500).json({ error: 'Erro ao buscar avaliação' });
-    }
-  }
-
-  async estatisticas(req: Request, res: Response) {
-    try {
-      const [medias]: any = await pool.query(`
-        SELECT 
-          ROUND(AVG(nota_recepcao), 1) as media_recepcao,
-          ROUND(AVG(nota_enfermagem), 1) as media_enfermagem,
-          ROUND(AVG(nota_medico), 1) as media_medico,
-          ROUND(AVG(nota_limpeza), 1) as media_limpeza
-        FROM avaliacoes
-      `);
-      return res.json(medias[0]);
-    } catch (error) {
-      return res.status(500).json({ error: 'Erro ao calcular estatísticas' });
     }
   }
 
@@ -102,6 +85,80 @@ export class AvaliacaoController {
       return res.status(204).send();
     } catch (error) {
       return res.status(500).json({ error: 'Erro ao deletar avaliação' });
+    }
+  }
+
+  // --- NOVAS ROTAS ---
+  async recentes(req: Request, res: Response) {
+    try {
+      const [dados]: any = await pool.query(`
+        SELECT protocolo, data_atendimento, turno, nota_nps, ponto_positivo, ponto_melhorar 
+        FROM avaliacoes ORDER BY data_atendimento DESC LIMIT 5
+      `);
+      return res.json(dados);
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao buscar avaliações recentes' });
+    }
+  }
+
+  async estatisticasPorTurno(req: Request, res: Response) {
+    try {
+      const [dados]: any = await pool.query(`
+        SELECT turno, COUNT(*) as total, ROUND(AVG(nota_nps), 1) as nps_medio
+        FROM avaliacoes GROUP BY turno
+      `);
+      return res.json(dados);
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao buscar estatísticas por turno' });
+    }
+  }
+
+  async estatisticasPorSetor(req: Request, res: Response) {
+    try {
+      const [dados]: any = await pool.query(`
+        SELECT s.nome as setor, COUNT(a.id) as total_avaliacoes, ROUND(AVG(a.nota_nps), 1) as nps_medio
+        FROM avaliacoes a LEFT JOIN setores s ON a.setor_id = s.id
+        GROUP BY a.setor_id, s.nome ORDER BY nps_medio DESC
+      `);
+      return res.json(dados);
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao buscar estatísticas por setor' });
+    }
+  }
+
+  async responderOuvidoria(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const { resposta_ouvidoria } = req.body;
+      await pool.query('UPDATE avaliacoes SET ponto_melhorar = CONCAT(ponto_melhorar, " | Resposta Ouvidoria: ", ?) WHERE id = ?', [resposta_ouvidoria, id]);
+      return res.json({ message: 'Resposta da ouvidoria registrada com sucesso!' });
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao responder avaliação' });
+    }
+  }
+
+  async exportarCSV(req: Request, res: Response) {
+    try {
+      const [dados]: any = await pool.query('SELECT protocolo, data_atendimento, turno, nota_nps, ponto_positivo FROM avaliacoes');
+      const cabecalho = 'Protocolo,Data,Turno,NPS,Elogio\n';
+      const linhas = dados.map((d: any) => `${d.protocolo},${d.data_atendimento},${d.turno},${d.nota_nps},"${d.ponto_positivo}"`).join('\n');
+      
+      res.header('Content-Type', 'text/csv');
+      res.attachment('avaliacoes.csv');
+      return res.send(cabecalho + linhas);
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao exportar CSV' });
+    }
+  }
+
+  async relatorioHoje(req: Request, res: Response) {
+    try {
+      const hoje = new Date().toISOString().split('T')[0];
+      const [total]: any = await pool.query('SELECT COUNT(*) as total FROM avaliacoes WHERE data_atendimento = ?', [hoje]);
+      const [media]: any = await pool.query('SELECT AVG(nota_nps) as nps FROM avaliacoes WHERE data_atendimento = ?', [hoje]);
+      return res.json({ data: hoje, total_hoje: total[0].total, nps_hoje: media[0].nps || 0 });
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao carregar relatório diário' });
     }
   }
 } 

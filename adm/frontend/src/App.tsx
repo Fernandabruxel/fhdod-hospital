@@ -12,9 +12,10 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<LoginAdm />} />
         
+        {/* O LayoutAdm envolve as páginas abaixo e contém o menu lateral */}
         <Route element={<LayoutAdm />}>
           <Route path="/dashboard" element={<PainelGeral />} />
           <Route path="/perguntas" element={<Perguntas />} />
@@ -28,4 +29,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 

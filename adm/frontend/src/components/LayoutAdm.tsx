@@ -1,47 +1,41 @@
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, MessageSquareText, Inbox, Tv, Settings, LogOut } from 'lucide-react';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+import { LayoutDashboard, HelpCircle, Inbox, Settings, Tv, LogOut } from 'lucide-react';
 
 export function LayoutAdm() {
   const location = useLocation();
-  const navigate = useNavigate();
-
-  const menuItems = [
-    { path: '/dashboard', label: 'Painel Geral', icon: <LayoutDashboard size={20} /> },
-    { path: '/perguntas', label: 'Perguntas', icon: <MessageSquareText size={20} /> },
-    { path: '/respostas', label: 'Respostas', icon: <Inbox size={20} /> },
-    { path: '/telao', label: 'Telão', icon: <Tv size={20} /> },
-    { path: '/configuracoes', label: 'Configurações', icon: <Settings size={20} /> },
-  ];
 
   return (
-    <div className="layout-container">
+    <div className="admin-layout">
       <aside className="sidebar">
+        {/* Nome limpo, apenas FHDOD */}
         <div className="sidebar-logo">
-          <h1>FHOD</h1>
-          <span className="badge-admin">Admin</span>
+          FHDOD
         </div>
+        
+        <Link to="/dashboard" className={`menu-item ${location.pathname === '/dashboard' ? 'active' : ''}`}>
+          <LayoutDashboard size={20} /> Painel Geral
+        </Link>
+        <Link to="/perguntas" className={`menu-item ${location.pathname === '/perguntas' ? 'active' : ''}`}>
+          <HelpCircle size={20} /> Perguntas
+        </Link>
+        <Link to="/respostas" className={`menu-item ${location.pathname === '/respostas' ? 'active' : ''}`}>
+          <Inbox size={20} /> Respostas
+        </Link>
+        <Link to="/configuracoes" className={`menu-item ${location.pathname === '/configuracoes' ? 'active' : ''}`}>
+          <Settings size={20} /> Configurações
+        </Link>
+        <Link to="/telao" className={`menu-item ${location.pathname === '/telao' ? 'active' : ''}`}>
+          <Tv size={20} /> Telão
+        </Link>
 
-        <nav className="sidebar-nav">
-          {menuItems.map((item) => (
-            <Link 
-              key={item.path} 
-              to={item.path}
-              className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
-            >
-              {item.icon}
-              <span>{item.label}</span>
-            </Link>
-          ))}
-        </nav>
-
-        <button onClick={() => navigate('/login')} className="nav-item logout-btn">
-          <LogOut size={20} /> <span>Sair</span>
-        </button>
+        <Link to="/login" className="menu-item" style={{ marginTop: 'auto', color: '#DC2626' }}>
+          <LogOut size={20} /> Sair
+        </Link>
       </aside>
 
       <main className="main-content">
-        <Outlet />
+        <Outlet /> 
       </main>
     </div>
   );
-}
+} 
