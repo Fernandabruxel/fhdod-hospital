@@ -32,4 +32,4 @@ export function Cadastro() {
       </div>
     </div>
   );
-}
+} 

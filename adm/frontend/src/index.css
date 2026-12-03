@@ -1,0 +1,65 @@
+/* Importação base do Tailwind (necessária se você instalou o Tailwind) */
+@import "tailwindcss";
+
+/* CSS Normal / Puro */
+:root {
+  --fhdod-red: #dc2626;
+  --fhdod-light: #fef2f2;
+  --text-dark: #1f2937;
+}
+
+body {
+  background-color: var(--fhdod-light);
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Estilos customizados para a tela de login (caso queira fugir do Tailwind) */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.login-card {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #f3f4f6;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--fhdod-red);
+}
+
+.btn-primary {
+  width: 100%;
+  background-color: var(--fhdod-red);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 1.5rem;
+}
+
+.btn-primary:hover {
+  background-color: #b91c1c;
+}

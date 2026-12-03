@@ -8,9 +8,9 @@ const options = {
       version: '1.0.0',
       description: 'Documentação interativa da API do sistema FHDOD.',
     },
-    servers: [{ url: 'https://fhdod-hospital.onrender.com/api' }], 
+    servers: [{ url: 'http://localhost:3333/api' }],
   },
   apis: ['./src/routes/*.ts'], // Onde estão as rotas
 };
 
-export const swaggerSpec = swaggerJsdoc(options);
+export const swaggerSpec = swaggerJsdoc(options); 

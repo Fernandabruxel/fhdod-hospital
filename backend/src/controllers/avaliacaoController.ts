@@ -10,20 +10,19 @@ export class AvaliacaoController {
         nota_recepcao, nota_tempo_espera, nota_clareza_info, nota_enfermagem,
         nota_medico, nota_estrutura, nota_limpeza, nota_nps,
         ponto_positivo, ponto_melhorar, tipo_manifestacao,
-        nome_paciente, telefone_paciente
+        nome_paciente, telefone_paciente // Adicionados aqui
       } = req.body;
 
       const protocolo = `AV-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 99999)).padStart(5, '0')}`;
       const id = uuidv4();
 
-            let escala_id = null;
-      // A busca na tabela escalas foi desativada para o deploy, pois a tabela não existe no Aiven
-      // const [escalas]: any = await pool.query(
-      //   `SELECT e.id FROM escalas e JOIN equipes eq ON e.equipe_id = eq.id 
-      //    WHERE eq.setor_id = ? AND e.data_plantao = ? AND e.turno = ?`,
-      //   [setor_id, data_atendimento, turno]
-      // );
-      // if (escalas.length > 0) escala_id = escalas[0].id;
+      let escala_id = null;
+      const [escalas]: any = await pool.query(
+        `SELECT e.id FROM escalas e JOIN equipes eq ON e.equipe_id = eq.id 
+         WHERE eq.setor_id = ? AND e.data_plantao = ? AND e.turno = ?`,
+        [setor_id, data_atendimento, turno]
+      );
+      if (escalas.length > 0) escala_id = escalas[0].id;
 
       await pool.query(
         `INSERT INTO avaliacoes (id, protocolo, data_atendimento, turno, quem_responde, 
@@ -70,6 +69,7 @@ export class AvaliacaoController {
     try {
       const { protocolo } = req.params;
       const [avaliacao]: any = await pool.query('SELECT * FROM avaliacoes WHERE protocolo = ?', [protocolo]);
+      
       if (avaliacao.length === 0) {
         return res.status(404).json({ error: 'Avaliação não encontrada' });
       }
@@ -102,72 +102,6 @@ export class AvaliacaoController {
       return res.status(204).send();
     } catch (error) {
       return res.status(500).json({ error: 'Erro ao deletar avaliação' });
-    }
-  }
-
-  // --- NOVAS FUNÇÕES AQUI ---
-
-  async estatisticasPorSetor(req: Request, res: Response) {
-    try {
-      const [dados]: any = await pool.query(`
-        SELECT 
-          s.nome as setor, 
-          COUNT(a.id) as total_avaliacoes,
-          ROUND(AVG(a.nota_nps), 1) as nps_medio
-        FROM avaliacoes a
-        LEFT JOIN setores s ON a.setor_id = s.id
-        GROUP BY a.setor_id, s.nome
-        ORDER BY nps_medio DESC
-      `);
-      return res.json(dados);
-    } catch (error) {
-      return res.status(500).json({ error: 'Erro ao buscar estatísticas por setor' });
-    }
-  }
-
-  async estatisticasPorTurno(req: Request, res: Response) {
-    try {
-      const [dados]: any = await pool.query(`
-        SELECT 
-          turno, 
-          COUNT(*) as total,
-          ROUND(AVG(nota_nps), 1) as nps_medio
-        FROM avaliacoes
-        GROUP BY turno
-      `);
-      return res.json(dados);
-    } catch (error) {
-      return res.status(500).json({ error: 'Erro ao buscar estatísticas por turno' });
-    }
-  }
-
-  async recentes(req: Request, res: Response) {
-    try {
-      const [dados]: any = await pool.query(`
-        SELECT protocolo, data_atendimento, turno, nota_nps, ponto_positivo, ponto_melhorar 
-        FROM avaliacoes 
-        ORDER BY data_atendimento DESC 
-        LIMIT 5
-      `);
-      return res.json(dados);
-    } catch (error) {
-      return res.status(500).json({ error: 'Erro ao buscar avaliações recentes' });
-    }
-  }
-
-  async atualizar(req: Request, res: Response) {
-    try {
-      const { id } = req.params;
-      const { ponto_positivo, ponto_melhorar } = req.body;
-      
-      await pool.query(
-        `UPDATE avaliacoes SET ponto_positivo = ?, ponto_melhorar = ? WHERE id = ?`,
-        [ponto_positivo, ponto_melhorar, id]
-      );
-      
-      return res.json({ message: 'Avaliação atualizada com sucesso' });
-    } catch (error) {
-      return res.status(500).json({ error: 'Erro ao atualizar avaliação' });
     }
   }
 } 

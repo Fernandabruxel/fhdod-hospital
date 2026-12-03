@@ -20,4 +20,4 @@ app.use('/api/avaliacoes', rotasAvaliacao);
 app.listen(3333, () => {
   console.log(' Servidor FHDOD rodando na porta 3333');
   console.log(' Swagger disponível em http://localhost:3333/api-docs');
-});
+}); 
