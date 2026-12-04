@@ -57,10 +57,11 @@ export class AdminController {
         mediaNPS: media[0].nps_medio || 0,
         ultimasRespostas: recentes
       });
-    } catch (error) {
-      return res.status(500).json({ error: 'Erro ao carregar dados do telão' });
-    }
-  }
+    } catch (error: any) {
+      console.error("ERRO NO TELÃO:", error); // Vai printar no terminal!
+      return res.status(500).json({ error: error.message || 'Erro ao carregar dados do telão' });
+    } 
+  } 
 
   // --- LISTAR ADMINS ---
   async listarAdmins(req: Request, res: Response) {
@@ -69,6 +70,52 @@ export class AdminController {
       return res.json(admins);
     } catch (error) {
       return res.status(500).json({ error: 'Erro ao listar administradores' });
+    }
+  }
+    async login(req: Request, res: Response) {
+    try {
+      const { email, senha } = req.body;
+      
+      // Busca o admin no banco pelo e-mail
+      const [admins]: any = await pool.query('SELECT * FROM admins WHERE email = ?', [email]);
+      
+      if (admins.length === 0) {
+        return res.status(401).json({ error: 'E-mail ou senha incorretos' });
+      }
+
+      const admin = admins[0];
+
+      // Verifica a senha (para o projeto acadêmico, estamos salvando a senha pura, sem criptografia)
+      if (admin.senha !== senha) {
+        return res.status(401).json({ error: 'E-mail ou senha incorretos' });
+      }
+
+      // Login OK
+      return res.json({ 
+        message: 'Login realizado com sucesso!', 
+        admin: { id: admin.id, nome: admin.nome, email: admin.email } 
+      });
+    } catch (error: any) {
+      console.error("Erro no login:", error); // Vai printar no terminal
+      return res.status(500).json({ error: error.message || 'Erro ao fazer login' });
+    }
+  }
+
+  async cadastrarAdmin(req: Request, res: Response) {
+    try {
+      const { nome, email, senha } = req.body;
+      const id = uuidv4();
+      
+      // Verifica se o e-mail já existe
+      const [existe]: any = await pool.query('SELECT * FROM admins WHERE email = ?', [email]);
+      if (existe.length > 0) {
+        return res.status(400).json({ error: 'Este e-mail já está cadastrado' });
+      }
+
+      await pool.query('INSERT INTO admins (id, nome, email, senha) VALUES (?, ?, ?, ?)', [id, nome, email, senha]);
+      return res.status(201).json({ message: 'Cadastro realizado com sucesso!', id });
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao cadastrar administrador' });
     }
   }
 } 

@@ -102,5 +102,49 @@ router.get('/telao', controller.dadosTelao);
  *         description: Lista de administradores retornada
  */
 router.get('/usuarios', controller.listarAdmins);
+/**
+ * @swagger
+ * /admin/login:
+ *   post:
+ *     summary: Realiza o login do administrador
+ *     tags: [Admin]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email: { type: string, example: 'admin@fhdod.com' }
+ *               senha: { type: string, example: '123456' }
+ *     responses:
+ *       200:
+ *         description: Login realizado com sucesso
+ *       401:
+ *         description: Credenciais inválidas
+ */
+router.post('/login', controller.login);
+
+/**
+ * @swagger
+ * /admin/cadastro:
+ *   post:
+ *     summary: Cadastra um novo administrador
+ *     tags: [Admin]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               nome: { type: string, example: 'João Silva' }
+ *               email: { type: string, example: 'joao@fhdod.com' }
+ *               senha: { type: string, example: '123456' }
+ *     responses:
+ *       201:
+ *         description: Administrador criado com sucesso
+ */
+router.post('/cadastro', controller.cadastrarAdmin);
 
 export default router; 

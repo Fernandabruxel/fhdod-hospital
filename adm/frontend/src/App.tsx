@@ -1,6 +1,7 @@
 import './index.css'; 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LoginAdm } from './pages/LoginAdm';
+import { CadastroAdm } from './pages/CadastroAdm';
 import { LayoutAdm } from './components/LayoutAdm';
 import { PainelGeral } from './pages/PainelGeral';
 import { Perguntas } from './pages/Perguntas';
@@ -12,18 +13,19 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Rotas Públicas (sem menu) */}
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<LoginAdm />} />
-        
-        {/* O LayoutAdm envolve as páginas abaixo e contém o menu lateral */}
+        <Route path="/cadastro" element={<CadastroAdm />} />
+        <Route path="/telao" element={<Telao />} />
+
+        {/* Rotas Protegidas (com o Layout e Menu) */}
         <Route element={<LayoutAdm />}>
           <Route path="/dashboard" element={<PainelGeral />} />
           <Route path="/perguntas" element={<Perguntas />} />
           <Route path="/respostas" element={<Respostas />} />
           <Route path="/configuracoes" element={<Configuracoes />} />
         </Route>
-
-        <Route path="/telao" element={<Telao />} />
       </Routes>
     </BrowserRouter>
   );
