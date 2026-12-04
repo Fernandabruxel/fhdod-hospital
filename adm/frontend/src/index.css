@@ -1,65 +1,207 @@
-/* Importação base do Tailwind (necessária se você instalou o Tailwind) */
-@import "tailwindcss";
-
-/* CSS Normal / Puro */
-:root {
-  --fhdod-red: #dc2626;
-  --fhdod-light: #fef2f2;
-  --text-dark: #1f2937;
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background-color: var(--fhdod-light);
-  margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: var(--text-dark);
+  background-color: #F3F4F6;
+  color: #1F2937;
 }
 
-/* Estilos customizados para a tela de login (caso queira fugir do Tailwind) */
+/* --- LOGIN E CADASTRO --- */
 .login-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  background: linear-gradient(135deg, #FEF2F2 0%, #F3F4F6 100%);
+  padding: 20px;
 }
-
 .login-card {
-  background-color: #ffffff;
-  padding: 2.5rem;
-  border-radius: 1rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 400px;
-  border: 1px solid #f3f4f6;
+  max-width: 420px;
+}
+.login-card h2 { color: #DC2626; font-size: 28px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+.login-card p { color: #6B7280; font-size: 15px; margin-bottom: 32px; text-align: center; }
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #374151; }
+.input-group input, .input-group select, .input-group textarea {
+  width: 100%; padding: 14px; border: 1px solid #D1D5DB; border-radius: 10px;
+  font-size: 15px; background-color: #F9FAFB; transition: all 0.2s;
+}
+.input-group input:focus, .input-group select:focus { outline: none; border-color: #DC2626; background-color: white; }
+.btn-login, .btn-salvar {
+  width: 100%; padding: 16px; background-color: #DC2626; color: white;
+  border: none; border-radius: 10px; font-size: 16px; font-weight: 600;
+  cursor: pointer; margin-top: 12px;
+}
+.btn-login:hover, .btn-salvar:hover { background-color: #B91C1C; }
+.btn-cancelar { width: 100%; padding: 16px; background-color: #F3F4F6; color: #4B5563; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 12px; }
+.link-cadastro { display: block; text-align: center; margin-top: 24px; color: #6B7280; font-size: 14px; text-decoration: none; }
+.link-cadastro:hover { color: #DC2626; text-decoration: underline; }
+
+/* --- DASHBOARD LAYOUT (PC) --- */
+.admin-layout { display: flex; min-height: 100vh; background: #F3F4F6; }
+.sidebar {
+  width: 260px; background: white; border-right: 1px solid #E5E7EB;
+  display: flex; flex-direction: column; padding: 24px 16px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.02); z-index: 10;
+}
+.sidebar-logo { font-size: 26px; font-weight: 900; color: #DC2626; padding: 0 12px 24px 12px; margin-bottom: 16px; border-bottom: 1px solid #F3F4F6; }
+.menu-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: #4B5563; text-decoration: none; font-weight: 500; border-radius: 10px; margin-bottom: 4px; transition: all 0.2s; }
+.menu-item.active { background: #FEF2F2; color: #DC2626; font-weight: 600; }
+.menu-item:hover:not(.active) { background: #F9FAFB; color: #111827; }
+.main-content { flex: 1; padding: 40px; overflow-y: auto; }
+.header-dashboard { margin-bottom: 36px; }
+.header-dashboard h1 { font-size: 30px; font-weight: 700; color: #111827; margin-bottom: 8px; }
+.header-dashboard p { color: #6B7280; font-size: 16px; }
+
+/* Cards e Tabelas */
+.cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 36px; }
+.metric-card { background: white; padding: 28px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; }
+.metric-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background-color: #DC2626; }
+.metric-card h3 { font-size: 14px; color: #6B7280; margin-bottom: 12px; font-weight: 500; text-transform: uppercase; }
+.metric-card .value { font-size: 36px; font-weight: 800; color: #111827; }
+.charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.chart-card { background: white; padding: 28px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+.chart-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 24px; color: #111827; border-bottom: 1px solid #F3F4F6; padding-bottom: 16px; }
+.table-container { background: white; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow-x: auto; width: 100%; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 16px; border-bottom: 2px solid #F3F4F6; color: #6B7280; font-weight: 600; font-size: 14px; }
+td { padding: 16px; border-bottom: 1px solid #F3F4F6; vertical-align: middle; }
+.btn-icon { background: none; border: none; cursor: pointer; padding: 8px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin: 0 4px; transition: background 0.2s; }
+.btn-icon.edit { color: #3B82F6; } .btn-icon.edit:hover { background: #EFF6FF; }
+.btn-icon.delete { color: #DC2626; } .btn-icon.delete:hover { background: #FEF2F2; }
+
+
+/* Formulário de Edição/Criação */
+.edit-form { 
+  background: white;
+  padding: 32px; 
+  border-radius: 16px; 
+  margin-top: 32px; 
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  width: 100%; 
+  /* NÃO terá max-width, para ficar alinhado com a tabela */
 }
 
-.input-field {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
-  outline: none;
-  transition: border-color 0.2s;
+.edit-form h3 { 
+  margin-bottom: 24px; 
+  font-size: 20px; 
+  font-weight: 700;
+  color: #111827;
 }
 
-.input-field:focus {
-  border-color: var(--fhdod-red);
+/* O formulário em si (para alinhar o input e o botão) */
+.edit-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Espaço entre os campos e o botão */
 }
 
-.btn-primary {
-  width: 100%;
-  background-color: var(--fhdod-red);
+/* Botão Salvar/Adicionar */
+.btn-salvar {
+  padding: 14px 24px;
+  background-color: #DC2626;
   color: white;
-  font-weight: 600;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
   border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 1.5rem;
+  display: inline-flex; 
+  align-items: center;
+  justify-content: center;
+  gap: 8px; 
+  transition: background 0.2s;
+  /* REMOVA QUALQUER 'align-self' ou 'width' daqui */
 }
 
-.btn-primary:hover {
-  background-color: #b91c1c;
+.btn-salvar:hover {
+  background-color: #B91C1C;
+} 
+
+.btn-salvar:hover {
+  background-color: #B91C1C;
 }
+
+.btn-cancelar {
+  padding: 14px 24px;
+  background-color: #F3F4F6;
+  color: #4B5563;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.main-content { 
+  flex: 1; 
+  padding: 40px; 
+  overflow-y: auto; /* Permite rolar a tela */
+  height: 100vh; /* Ocupa a altura toda */
+}
+
+/* --- RESPONSIVIDADE (CELULAR) --- */
+@media (max-width: 768px) {
+  .admin-layout { 
+    flex-direction: row; 
+    height: 100vh;
+  }
+  
+  .sidebar {
+    width: 70px; 
+    min-width: 70px;
+    padding: 16px 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    border-right: 1px solid #E5E7EB;
+    border-bottom: none;
+    background: white;
+    height: 100vh;
+  }
+  
+  .sidebar-logo { 
+    font-size: 11px; 
+    padding: 4px; 
+    margin-bottom: 24px; 
+    border-bottom: none; 
+    text-align: center;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .menu-item span { display: none; }
+  .menu-item { padding: 12px; margin: 4px 0; border-radius: 8px; justify-content: center; }
+  
+  /* O conteúdo rola para baixo no celular */
+  .main-content { 
+    padding: 20px 16px; 
+    width: calc(100% - 70px); 
+    height: 100vh; /* Força a altura */
+    overflow-y: auto; /* Permite rolar no celular */
+  }
+  
+  .cards-grid { grid-template-columns: 1fr; }
+  .charts-grid { grid-template-columns: 1fr; }
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Impede a tela de "arrastar" para os lados */
+} 

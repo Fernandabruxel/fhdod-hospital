@@ -7,29 +7,25 @@ export function LayoutAdm() {
   return (
     <div className="admin-layout">
       <aside className="sidebar">
-        {/* Nome limpo, apenas FHDOD */}
-        <div className="sidebar-logo">
-          FHDOD
-        </div>
+        <div className="sidebar-logo">FHDOD</div>
         
         <Link to="/dashboard" className={`menu-item ${location.pathname === '/dashboard' ? 'active' : ''}`}>
-          <LayoutDashboard size={20} /> Painel Geral
+          <LayoutDashboard size={22} /> <span>Painel</span>
         </Link>
         <Link to="/perguntas" className={`menu-item ${location.pathname === '/perguntas' ? 'active' : ''}`}>
-          <HelpCircle size={20} /> Perguntas
+          <HelpCircle size={22} /> <span>Perguntas</span>
         </Link>
         <Link to="/respostas" className={`menu-item ${location.pathname === '/respostas' ? 'active' : ''}`}>
-          <Inbox size={20} /> Respostas
+          <Inbox size={22} /> <span>Respostas</span>
         </Link>
         <Link to="/configuracoes" className={`menu-item ${location.pathname === '/configuracoes' ? 'active' : ''}`}>
-          <Settings size={20} /> Configurações
+          <Settings size={22} /> <span>Config</span>
         </Link>
         <Link to="/telao" className={`menu-item ${location.pathname === '/telao' ? 'active' : ''}`}>
-          <Tv size={20} /> Telão
+          <Tv size={22} /> <span>Telão</span>
         </Link>
-
-        <Link to="/login" className="menu-item" style={{ marginTop: 'auto', color: '#DC2626' }}>
-          <LogOut size={20} /> Sair
+        <Link to="/login" className="menu-item" style={{ color: '#DC2626', marginTop: 'auto' }}>
+          <LogOut size={22} /> <span>Sair</span>
         </Link>
       </aside>
 
