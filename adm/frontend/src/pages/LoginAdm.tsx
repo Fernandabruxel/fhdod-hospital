@@ -18,8 +18,7 @@ export function LoginAdm() {
     try {
       // NOTA: Usando localhost para não esperar o Render dormir. 
       // Na apresentação, você pode trocar para o link do Render.
-      const res = await axios.post('https://fhdod-hospital-1.onrender.com/api/admin/login', { email, senha });
-      
+const res = await axios.post('https://fhdod-hospital-1.onrender.com/api/admin/login', { email, senha });    
       // Salva o nome do admin no navegador (para mostrar no painel)
       localStorage.setItem('adminNome', res.data.admin.nome);
       
