@@ -6,7 +6,8 @@ export function Telao() {
 
   const buscarDados = () => {
     // Puxa do seu Backend local
-    const API_URL = 'https://fhdod-hospital-1.onrender.com/api';
+    const API_URL = 'https://fhdod-hospital.onrender.com/api';
+ 
     axios.get(`${API_URL}/admin/telao`)
       .then(res => setDados(res.data))
       .catch(err => console.error("Erro ao buscar dados do telão:", err));

@@ -7,7 +7,7 @@ export function PainelGeral() {
   const [recentes, setRecentes] = useState([]);
 
   useEffect(() => {
-    const API_URL = 'https://fhdod-hospital-1.onrender.com/api';  
+    const API_URL = 'https://fhdod-hospital.onrender.com/api';  
     axios.get(`${API_URL}/avaliacoes/dashboard`).then(res => setDados({ total: res.data.total, nps: res.data.nps_medio })).catch(console.error);
     axios.get(`${API_URL}/avaliacoes/recentes`).then(res => setRecentes(res.data)).catch(console.error);
   }, []);

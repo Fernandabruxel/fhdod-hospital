@@ -8,7 +8,7 @@ export function Perguntas() {
   const [novaPergunta, setNovaPergunta] = useState('');
   const [carregando, setCarregando] = useState(false);
   
-  const API_URL = 'https://fhdod-hospital-1.onrender.com/api'; 
+  const API_URL = 'https://fhdod-hospital.onrender.com/api';  
   const carregarPerguntas = async () => {
     setCarregando(true);
     try {

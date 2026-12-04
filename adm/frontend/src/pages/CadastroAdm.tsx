@@ -17,7 +17,7 @@ export function CadastroAdm() {
     setCarregando(true);
 
     try {
-      await axios.post('https://fhdod-hospital-1.onrender.com/api/admin/cadastro', { nome, email, senha });  
+      await axios.post('https://fhdod-hospital.onrender.com/api/admin/cadastro', { nome, email, senha });  
       alert('Cadastro realizado! Faça login.');
       navigate('/login');
     } catch (error: any) {
