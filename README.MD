@@ -33,7 +33,7 @@ Desenvolvemos uma plataforma web corporativa **mobile-first**, acessível via QR
 
 ## 4. Arquitetura e Tecnologias
 
-* **Frontend:** React, TypeScript, Vite, React Router, CSS3 (Design Responsivo).
+* **Frontend (Paciente e Admin):** React, TypeScript, Vite, React Router, CSS3 (Design Responsivo).
 * **Backend:** Node.js, Express, TypeScript.
 * **Banco de Dados:** MySQL (Relacional). A escolha justifica-se pela necessidade de integridade referencial e consultas complexas (JOINs) entre Avaliações, Setores e Escalas.
 * **ORM/Driver:** mysql2 (conexão direta e performática).
@@ -61,8 +61,8 @@ cd fhdod-hospital
 
 ### Passo 2: Configurar o Banco de Dados
 1. Abra o seu gerenciador MySQL (XAMPP, Workbench ou terminal).
-2. Crie um banco de dados chamado fhdod_experiencia.
-3. Execute o script SQL para criar as tabelas necessárias (estrutura de avaliacoes, setores, escalas, etc).
+2. Crie um banco de dados chamado `fhdod_experiencia`.
+3. Execute o script SQL para criar as tabelas necessárias (avaliacoes, perguntas, admins, setores, escalas).
 
 ### Passo 3: Configurar o Backend
 1. No terminal, acesse a pasta do backend:
@@ -83,7 +83,7 @@ npm run dev
 
 (O terminal deve exibir: "Servidor FHDOD rodando na porta 3333" e "Swagger disponível em http://localhost:3333/api-docs")
 
-### Passo 4: Configurar o Frontend
+### Passo 4: Configurar o Frontend de Avaliação (Paciente)
 1. Abra um novo terminal e volte para a raiz do projeto.
 2. Acesse a pasta do frontend:
 cd frontend
@@ -94,35 +94,52 @@ npm install
 4. Inicie a aplicação:
 npm run dev
 
+### Passo 5: Configurar o Frontend do Admin (Painel)
+1. Abra um terceiro terminal e volte para a raiz do projeto.
+2. Acesse a pasta do frontend do admin:
+cd adm/frontend
+
+3. Instale as dependências:
+npm install
+
+4. Inicie a aplicação:
+npm run dev
+
 ---
 
-## 7. Como Testar (Guia de Apresentação)
+## 7. Como Acessar e Testar (Guia de Apresentação)
 
-Para validar o funcionamento do sistema, siga este roteiro:
+Após rodar os três servidores acima, você terá acesso aos seguintes endereços:
 
-1. **Testar o Frontend (Pesquisa):**
-   * Acesse: http://localhost:5173/pesquisa
-   * Preencha a pesquisa clicando nas opções e nas carinhas (o fluxo passa sozinho para a próxima pergunta).
-   * No final, preencha os dados opcionais de contato e clique em "Finalizar e Enviar".
-   * Você deve ser redirecionado para a tela de Sucesso.
+###  Área do Paciente (Pesquisa)
+* **Link:** `http://localhost:5173/pesquisa`
+* **O que testar:** Preencha a pesquisa clicando nas opções e nas carinhas (o fluxo passa sozinho para a próxima pergunta). No final, preencha os dados opcionais e clique em "Finalizar e Enviar".
 
-2. **Testar o Dashboard:**
-   * Acesse: http://localhost:5173/
-   * Verifique se o número de "Total de Avaliações" e a "Média NPS" foram atualizados automaticamente com a sua resposta.
+###  Área Administrativa (Login e Painel)
+* **Link:** `http://localhost:5174/login`
+* **E-mail de teste:** `admin@fhdod.com`
+* **Senha de teste:** `123456`
+* **O que testar:** 
+  * Faça login.
+  * No Painel Geral, veja o total de avaliações e a média NPS atualizados.
+  * Na aba "Perguntas", adicione, edite ou exclua perguntas da pesquisa.
+  * Na aba "Telão", veja a tela que pode ser exibida em uma TV na recepção do hospital com as últimas avaliações em tempo real.
 
-3. **Testar a Documentação da API (Swagger):**
-   * Acesse: http://localhost:3333/api-docs
-   * Você verá 10 rotas documentadas. Clique em GET /avaliacoes e depois em "Try it out" > "Execute". Você verá o JSON com todas as avaliações salvas no banco de dados.
+###  Documentação da API (Swagger)
+* **Link:** `http://localhost:3333/api-docs`
+* **O que testar:** Você verá mais de 20 rotas documentadas. Clique em `GET /avaliacoes` e depois em "Try it out" > "Execute" para ver o JSON com todas as avaliações salvas no banco de dados.
 
-4. **Testar a Ouvidoria:**
-   * Acesse: http://localhost:5173/ouvidoria
-   * Teste a seleção entre Reclamação, Sugestão e Elogio (os cards ficam vermelhos ao clicar).
+###  Ouvidoria
+* **Link:** `http://localhost:5173/ouvidoria`
+* **O que testar:** Teste a seleção entre Reclamação, Sugestão e Elogio (os cards ficam vermelhos ao clicar).
 
-## Acesso ao Projeto (Deploy)
+---
+
+## 8. Acesso ao Projeto (Deploy)
 
 O sistema está hospedado na nuvem e pode ser acessado através dos links abaixo:
 
-* **Frontend (Site / Dashboard / Pesquisa):** 
+* **Frontend (Pesquisa do Paciente):** 
   [https://fhdod-frontend.onrender.com/](https://fhdod-frontend.onrender.com/)
 
 * **Backend (API):** 
@@ -141,6 +158,5 @@ O sistema está hospedado na nuvem e pode ser acessado através dos links abaixo
 * **Lucas Beier da Silva**
 * **Estudantes da Escola Técnica Estadual Monteiro Lobato (CIMOL)**
 * **Curso Técnico de Informática**
-
 
 *Projeto desenvolvido para fins acadêmicos.*
